@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客户需求挖掘与方案制定 SOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --olive: #95A373;
+  --olive-dark: #7A8A5E;
+  --olive-deep: #5C6B45;
+  --olive-light: #C8D4B0;
+  --olive-tint: #F0F4E8;
+  --olive-pale: #F8FAF4;
+  --charcoal: #383B3A;
+  --charcoal-mid: #4E5250;
+  --charcoal-light: #6B706E;
+  --charcoal-muted: #9AA09E;
+  --charcoal-border: #D4D8D6;
+  --charcoal-bg: #EDEEED;
+  --paper: #FAFAF8;
+  --white: #FFFFFF;
+  --amber: #A07040;
+  --amber-bg: #FDF5E8;
+  --coral: #8A4A3A;
+  --coral-bg: #FAF0EC;
+  --sidebar-w: 224px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 14px;
+  color: var(--charcoal);
+  background: var(--paper);
+  line-height: 1.8;
+}
+
+/* ── 侧边栏 ── */
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: var(--charcoal);
+  display: flex; flex-direction: column;
+  overflow-y: auto; z-index: 100;
+}
+
+.sidebar-top {
+  padding: 32px 22px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-brand {
+  font-size: 10px; font-weight: 700;
+  color: var(--olive-light);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.sidebar-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px; font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.5;
+}
+
+.nav-group { padding: 16px 0 4px; }
+
+.nav-label {
+  font-size: 9px; font-weight: 700;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0 22px; margin-bottom: 2px;
+}
+
+.nav-a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 22px;
+  font-size: 12px; color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+.nav-a:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.05); border-left-color: rgba(149,163,115,0.4); }
+.nav-a.active { color: #fff; background: rgba(149,163,115,0.15); border-left-color: var(--olive); }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--olive); opacity: 0.5; flex-shrink: 0; }
+.nav-a.active .nav-dot { opacity: 1; }
+
+/* ── 主体 ── */
+.main { margin-left: var(--sidebar-w); }
+
+/* ── Hero ── */
+.hero {
+  background: var(--charcoal);
+  padding: 72px 64px 60px;
+  position: relative; overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle at 80% 20%, rgba(149,163,115,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--olive) 0%, var(--olive-light) 50%, transparent 100%);
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--olive-light);
+  background: rgba(149,163,115,0.12);
+  border: 1px solid rgba(149,163,115,0.25);
+  padding: 5px 12px; border-radius: 20px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 36px; font-weight: 600;
+  color: #fff; line-height: 1.3;
+  margin-bottom: 14px;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--olive-light);
+}
+
+.hero-sub {
+  font-size: 13.5px; color: rgba(255,255,255,0.45);
+  max-width: 560px; line-height: 1.75;
+  margin-bottom: 40px;
+}
+
+.hero-flow {
+  display: flex; align-items: center; gap: 0;
+  flex-wrap: wrap;
+}
+
+.hero-flow-item {
+  font-size: 11px; font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 6px 14px; border-radius: 4px;
+}
+
+.hero-flow-arrow {
+  font-size: 12px; color: rgba(149,163,115,0.5);
+  margin: 0 6px;
+}
+
+/* ── 内容区 ── */
+.content { padding: 52px 64px; max-width: 920px; }
+
+.section { margin-bottom: 72px; scroll-margin-top: 24px; }
+
+/* ── 章节标题 ── */
+.sec-hd { margin-bottom: 28px; }
+
+.sec-hd-top {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 8px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--charcoal-border);
+}
+
+.sec-num {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 11px; font-weight: 600;
+  color: var(--olive-dark);
+  background: var(--olive-tint);
+  border: 1px solid var(--olive-light);
+  padding: 4px 10px; border-radius: 4px;
+  letter-spacing: 0.04em; flex-shrink: 0;
+}
+
+.sec-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--charcoal);
+}
+
+.sec-desc {
+  font-size: 13px; color: var(--charcoal-light);
+  line-height: 1.7; padding-left: 2px;
+}
+
+/* ── 卡片 ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--charcoal-border);
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-bottom: 14px;
+}
+
+.card-dark {
+  background: var(--charcoal);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 14px;
+  position: relative; overflow: hidden;
+}
+
+.card-dark::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(149,163,115,0.08) 0%, transparent 70%);
+}
+
+/* ── 子标题 ── */
+.sub-hd {
+  font-size: 13px; font-weight: 700;
+  color: var(--charcoal-mid);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ── 判断维度表 ── */
+.dim-table { display: flex; flex-direction: column; gap: 0; }
+
+.dim-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  border-top: 1px solid var(--charcoal-border);
+  padding: 14px 0;
+}
+
+.dim-row:first-child { border-top: none; }
+
+.dim-key {
+  font-size: 13px; font-weight: 600;
+  color: var(--olive-deep);
+  padding-right: 20px;
+  display: flex; align-items: flex-start;
+  padding-top: 1px;
+}
+
+.dim-val {
+  font-size: 13px; color: var(--charcoal-mid);
+  line-height: 1.7;
+}
+
+.dim-val strong { color: var(--charcoal); font-weight: 600; }
+
+/* ── 引用块 ── */
+.quote {
+  border-left: 3px solid var(--olive);
+  background: var(--olive-pale);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0;
+  font-size: 13px; color: var(--charcoal-mid);
+  line-height: 1.7;
+}
+
+.quote strong { color: var(--charcoal); font-weight: 600; }
+
+/* ── 案例块 ── */
+.example {
+  border-left: 3px solid var(--charcoal-muted);
+  background: var(--charcoal-bg);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0;
+}
+
+.example-label {
+  font-size: 10px; font-weight: 700;
+  color: var(--charcoal-muted);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.example p { font-size: 13px; color: var(--charcoal-mid); line-height: 1.7; }
+
+/* ── 警告块 ── */
+.warn {
+  border-left: 3px solid var(--amber);
+  background: var(--amber-bg);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0;
+  font-size: 13px; color: var(--amber);
+  line-height: 1.7;
+}
+
+.warn strong { font-weight: 700; }
+
+.warn-red {
+  border-left: 3px solid var(--coral);
+  background: var(--coral-bg);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0;
+  font-size: 13px; color: var(--coral);
+  line-height: 1.7;
+}
+
+/* ── 两条路径 ── */
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-bottom: 14px;
+}
+
+.path-card {
+  background: var(--white);
+  border: 1px solid var(--charcoal-border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  border-top: 3px solid var(--charcoal-border);
+}
+
+.path-card.primary { border-top-color: var(--olive); }
+
+.path-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+
+.path-body {
+  font-size: 12.5px; color: var(--charcoal-light);
+  line-height: 1.7;
+}
+
+/* ── 信息来源卡片 ── */
+.source-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 14px;
+}
+
+.source-card {
+  background: var(--white);
+  border: 1px solid var(--charcoal-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.source-title {
+  font-size: 12.5px; font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.source-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--olive);
+  flex-shrink: 0;
+}
+
+.source-body {
+  font-size: 12px; color: var(--charcoal-light);
+  line-height: 1.7;
+}
+
+.source-note {
+  margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid var(--charcoal-border);
+  font-size: 11.5px; color: var(--charcoal-muted);
+  line-height: 1.6;
+}
+
+/* ── AI问题列表 ── */
+.q-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+
+.q-item {
+  background: var(--white);
+  border: 1px solid var(--charcoal-border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+}
+
+.q-tag {
+  font-size: 10px; font-weight: 700;
+  color: var(--olive-dark);
+  background: var(--olive-tint);
+  padding: 4px 10px; border-radius: 4px;
+  letter-spacing: 0.06em;
+  display: inline-flex; align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+.q-content {}
+.q-q { font-size: 13px; font-weight: 600; color: var(--charcoal); margin-bottom: 4px; }
+.q-a { font-size: 12.5px; color: var(--charcoal-light); line-height: 1.65; }
+
+/* ── 已知/待验证 ── */
+.known-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 14px;
+}
+
+.known-card {
+  border-radius: 10px; padding: 18px 20px;
+}
+
+.known-card.a { background: var(--olive-tint); border: 1px solid var(--olive-light); }
+.known-card.b { background: var(--amber-bg); border: 1px solid #E8C88A; }
+
+.known-title {
+  font-size: 12px; font-weight: 700;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+
+.known-card.a .known-title { color: var(--olive-deep); }
+.known-card.b .known-title { color: var(--amber); }
+
+.known-body { font-size: 12px; line-height: 1.7; color: var(--charcoal-mid); }
+
+/* ── 方案结构 ── */
+.scheme-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+
+.scheme-item {
+  background: var(--white);
+  border: 1px solid var(--charcoal-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.scheme-hd {
+  padding: 12px 20px;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--olive-pale);
+  border-bottom: 1px solid var(--charcoal-border);
+}
+
+.scheme-badge {
+  font-size: 10px; font-weight: 700;
+  padding: 3px 8px; border-radius: 4px;
+  letter-spacing: 0.06em;
+}
+
+.scheme-badge.must { background: var(--olive-tint); color: var(--olive-deep); border: 1px solid var(--olive-light); }
+.scheme-badge.opt { background: var(--charcoal-bg); color: var(--charcoal-muted); border: 1px solid var(--charcoal-border); }
+
+.scheme-title { font-size: 13px; font-weight: 700; color: var(--charcoal); }
+
+.scheme-body { padding: 16px 20px; font-size: 13px; color: var(--charcoal-mid); line-height: 1.7; }
+
+/* ── 呈现方式 ── */
+.present-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-bottom: 14px;
+}
+
+.present-card {
+  background: var(--white);
+  border: 1px solid var(--charcoal-border);
+  border-radius: 10px; padding: 18px;
+}
+
+.present-who {
+  font-size: 11px; font-weight: 700;
+  color: var(--olive-dark);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.present-body { font-size: 12px; color: var(--charcoal-light); line-height: 1.65; }
+
+/* ── 会议步骤 ── */
+.step-list { display: flex; flex-direction: column; gap: 0; }
+
+.step {
+  background: var(--white);
+  border: 1px solid var(--charcoal-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.step-hd {
+  padding: 14px 22px;
+  display: flex; align-items: center; gap: 14px;
+  background: var(--charcoal);
+}
+
+.step-n {
+  font-size: 10px; font-weight: 700;
+  color: var(--olive-light);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.step-title { font-size: 14px; font-weight: 600; color: #fff; }
+.step-goal { font-size: 11.5px; color: rgba(255,255,255,0.4); margin-left: auto; }
+
+.step-body { padding: 18px 22px; }
+
+.step-body p { font-size: 13px; color: var(--charcoal-mid); line-height: 1.7; margin-bottom: 10px; }
+.step-body p:last-child { margin-bottom: 0; }
+.step-body strong { color: var(--charcoal); font-weight: 600; }
+
+.step-qs { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+
+.step-q {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 12.5px; color: var(--charcoal-mid); line-height: 1.6;
+}
+
+.step-q-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--olive); flex-shrink: 0; margin-top: 5px;
+}
+
+/* ── 失误列表 ── */
+.fail-list { display: flex; flex-direction: column; gap: 14px; }
+
+.fail-item {
+  background: var(--white);
+  border: 1px solid var(--charcoal-border);
+  border-radius: 10px; overflow: hidden;
+}
+
+.fail-hd {
+  padding: 12px 20px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--charcoal-border);
+  background: var(--olive-pale);
+}
+
+.fail-n {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--charcoal); color: #fff;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.fail-title { font-size: 13px; font-weight: 700; color: var(--charcoal); }
+
+.fail-body { padding: 14px 20px; font-size: 13px; color: var(--charcoal-mid); line-height: 1.7; }
+
+.fail-body p + p { margin-top: 8px; }
+
+.compare {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-top: 10px;
+}
+
+.compare-item {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px; line-height: 1.6;
+}
+
+.compare-item.bad { background: var(--coral-bg); color: var(--coral); }
+.compare-item.good { background: var(--olive-tint); color: var(--olive-deep); }
+
+.compare-item-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 4px; opacity: 0.7;
+}
+
+/* ── 分隔线 ── */
+.divider { height: 1px; background: var(--charcoal-border); margin: 48px 0; }
+
+/* ── 底部 ── */
+.footer-band {
+  background: var(--charcoal);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  margin-top: 56px;
+  position: relative; overflow: hidden;
+}
+
+.footer-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(149,163,115,0.12) 0%, transparent 60%);
+}
+
+.footer-band h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px; font-weight: 600;
+  color: #fff; margin-bottom: 10px;
+  position: relative;
+}
+
+.footer-band p {
+  font-size: 12px; color: rgba(255,255,255,0.35);
+  position: relative;
+}
+
+/* ── 动画 ── */
+.fade { opacity: 0; transform: translateY(12px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.fade.in { opacity: 1; transform: none; }
+
+/* ── 正文通用 ── */
+.body-text { font-size: 13px; color: var(--charcoal-mid); line-height: 1.75; margin-bottom: 12px; }
+.body-text strong { color: var(--charcoal); font-weight: 600; }
+
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .content { padding: 24px; }
+  .fade { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-brand">影刀 RPA · 客户成功</div>
+    <div class="sidebar-title">客户需求挖掘<br>与方案制定 SOP</div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">总览</div>
+    <a class="nav-a active" href="#s0"><div class="nav-dot"></div>全链路总览</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">五个阶段</div>
+    <a class="nav-a" href="#s1"><div class="nav-dot"></div>判断值不值得做</a>
+    <a class="nav-a" href="#s2"><div class="nav-dot"></div>主动收集信息</a>
+    <a class="nav-a" href="#s3"><div class="nav-dot"></div>建立业务认知</a>
+    <a class="nav-a" href="#s4"><div class="nav-dot"></div>做出判断和方案</a>
+    <a class="nav-a" href="#s5"><div class="nav-dot"></div>用方案撬动客户</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">附录</div>
+    <a class="nav-a" href="#s6"><div class="nav-dot"></div>常见失误</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-tag">客户成功 · 全链路 SOP · 2026</div>
+  <h1>客户需求挖掘与<em>方案制定</em></h1>
+  <p class="hero-sub">客户足够重要，但配合度存疑——用前置的深度准备替代对客户配合度的依赖，把做好的方案拿去与客户对碰，通过方案撬动对方说出更具体的信息。</p>
+  <div class="hero-flow">
+    <div class="hero-flow-item">值不值得做</div>
+    <span class="hero-flow-arrow">→</span>
+    <div class="hero-flow-item">主动收集信息</div>
+    <span class="hero-flow-arrow">→</span>
+    <div class="hero-flow-item">建立业务认知</div>
+    <span class="hero-flow-arrow">→</span>
+    <div class="hero-flow-item">做出判断和方案</div>
+    <span class="hero-flow-arrow">→</span>
+    <div class="hero-flow-item">用方案撬动客户</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- 00 总览 -->
+<div class="section fade" id="s0">
+  <div class="sec-hd">
+    <div class="sec-hd-top">
+      <span class="sec-num">总览</span>
+      <h2 class="sec-title">全链路总览</h2>
+    </div>
+    <p class="sec-desc">五个阶段，每个阶段的质量决定下一个阶段能走多深。</p>
+  </div>
+
+  <div class="warn" style="margin-bottom:20px">
+    <strong>核心逻辑：</strong>不要等客户配合，先把自己能做的做到位。走进会议室的时候，第一句话不是问题，而是判断——「我注意到……」或者「你们现在的流程里有一个地方我想确认一下」。
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden">
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px">
+      <thead>
+        <tr style="background:var(--charcoal)">
+          <th style="padding:12px 18px;color:#fff;font-weight:600;text-align:left;width:140px">阶段</th>
+          <th style="padding:12px 18px;color:#fff;font-weight:600;text-align:left">核心动作</th>
+          <th style="padding:12px 18px;color:rgba(255,255,255,0.5);font-weight:500;text-align:left;width:200px">产出</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:var(--olive-pale)"><td style="padding:12px 18px;font-weight:600;color:var(--olive-deep)">判断值不值得做</td><td style="padding:12px 18px;color:var(--charcoal-mid)">三个维度综合评估，选择走完整流程还是单点路径</td><td style="padding:12px 18px;color:var(--charcoal-muted)">路径决策</td></tr>
+        <tr style="background:var(--white)"><td style="padding:12px 18px;font-weight:600;color:var(--olive-deep)">主动收集信息</td><td style="padding:12px 18px;color:var(--charcoal-mid)">公开信息、竞品数据、招聘信息，不等客户配合</td><td style="padding:12px 18px;color:var(--charcoal-muted)">客户现状描述</td></tr>
+        <tr style="background:var(--olive-pale)"><td style="padding:12px 18px;font-weight:600;color:var(--olive-deep)">建立业务认知</td><td style="padding:12px 18px;color:var(--charcoal-mid)">AI 对话补行业知识，融合客户信息形成判断</td><td style="padding:12px 18px;color:var(--charcoal-muted)">已知 vs 待验证清单</td></tr>
+        <tr style="background:var(--white)"><td style="padding:12px 18px;font-weight:600;color:var(--olive-deep)">做出判断和方案</td><td style="padding:12px 18px;color:var(--charcoal-mid)">AI 生成初稿，人工校准，形成可拿去对碰的假设</td><td style="padding:12px 18px;color:var(--charcoal-muted)">客户方案</td></tr>
+        <tr style="background:var(--olive-pale)"><td style="padding:12px 18px;font-weight:600;color:var(--olive-deep)">用方案撬动客户</td><td style="padding:12px 18px;color:var(--charcoal-mid)">方案对碰，验证假设，收口共识，产出岗位地图</td><td style="padding:12px 18px;color:var(--charcoal-muted)">岗位自动化地图</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 01 判断 -->
+<div class="section fade" id="s1">
+  <div class="sec-hd">
+    <div class="sec-hd-top">
+      <span class="sec-num">阶段一</span>
+      <h2 class="sec-title">判断值不值得高投入</h2>
+    </div>
+    <p class="sec-desc">不是每个客户都值得走这套完整流程。先判断，再决定投入多少。</p>
+  </div>
+
+  <div class="sub-hd">三个判断维度</div>
+
+  <div class="card">
+    <div class="dim-table">
+      <div class="dim-row">
+        <div class="dim-key">客户级别</div>
+        <div class="dim-val">对方是部门负责人或更高层级，有实际决策权。注意区分「有兴趣」和「有推动能力」——业务侧感兴趣，但 IT 或管理层不支持，推进会卡住。<strong>判断时要同时确认这两点。</strong></div>
+      </div>
+      <div class="dim-row">
+        <div class="dim-key">部门战略优先级</div>
+        <div class="dim-val">先判断这家公司靠什么赚钱，再判断这个部门是不是那个关键环节。优先级高的部门，预算有保障、内部推动阻力小、做成后 ROI 显而易见；优先级低的部门，就算方案做得很好，客户内部也不会特别重视。</div>
+      </div>
+      <div class="dim-row">
+        <div class="dim-key">增购与复制潜力</div>
+        <div class="dim-val">从两个角度判断：一是这个客户本身的资质规模，做成之后有没有持续投入和深度扩展的能力；二是这个客户能不能成为好的行业样本，方案有没有可能平移到同类客户的同类部门。<strong>后者决定这次投入对我们的长期价值。</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-label">举例</div>
+    <p>品牌公司的营销部门是开源核心，做好了直接影响收入；铺货公司的运营部门是效率核心，做好了降本增效；低客单价跨境客户的供应链是命脉。同一家公司，不同部门的战略优先级完全不同。</p>
+  </div>
+
+  <div class="sub-hd" style="margin-top:28px">两条路径</div>
+
+  <div class="paths">
+    <div class="path-card primary">
+      <div class="path-title">完整流程路径</div>
+      <div class="path-body">三个维度综合评估后认为值得高投入，走本 SOP 的完整五个阶段。</div>
+    </div>
+    <div class="path-card">
+      <div class="path-title">场景地图 / 单点方案路径</div>
+      <div class="path-body">常态化需求挖掘的正式方式。通过场景地图或单点解决方案做沟通，聚焦某一个具体场景快速推进，适合初期建立信任或处理局部需求。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 信息收集 -->
+<div class="section fade" id="s2">
+  <div class="sec-hd">
+    <div class="sec-hd-top">
+      <span class="sec-num">阶段二</span>
+      <h2 class="sec-title">主动收集能收集到的信息</h2>
+    </div>
+    <p class="sec-desc">不要等客户配合。公开信息、竞品数据、招聘信息不需要客户配合就能拿到，这些往往比客户主动提供的更接近真实情况。</p>
+  </div>
+
+  <div class="sub-hd">三类信息来源</div>
+
+  <div class="source-grid">
+    <div class="source-card">
+      <div class="source-title"><div class="source-dot"></div>客户直接提供</div>
+      <div class="source-body">向客户侧对接人要：部门组织架构图、现有工作流程说明或 SOP、他们认为痛点所在的描述、已有的数据看板或报表截图。</div>
+      <div class="source-note">注意：客户提供的往往是他们认为重要的，不一定是真正卡住的地方。要结合其他来源交叉验证。</div>
+    </div>
+    <div class="source-card">
+      <div class="source-title"><div class="source-dot"></div>公开信息检索</div>
+      <div class="source-body">善用搜索工具自行查找：公司官网和投资者关系、行业媒体报道、竞品公开数据（社媒互动、产品定位、内容打法）、部门负责人的公开发言或专访。</div>
+      <div class="source-note">目标：判断这个部门在公司内部的优先级，建立对行业现状和竞品打法的基本认知，为方案提供对标依据。</div>
+    </div>
+    <div class="source-card" style="grid-column: 1 / -1">
+      <div class="source-title"><div class="source-dot"></div>招聘信息（Boss直聘等）</div>
+      <div class="source-body">搜索该部门相关岗位，重点看岗位职责描述（反映当前工作方式）、任职要求（反映团队技能水平）、招聘数量（判断是扩张还是补缺）、新开岗位类型（反映能力缺口）。</div>
+      <div class="source-note">举例：大量招「数据分析」说明现在数据处理靠人工；招「运营工具」说明在找系统化方案。</div>
+    </div>
+  </div>
+
+  <div class="sub-hd" style="margin-top:28px">信息整理</div>
+
+  <div class="card">
+    <p class="body-text">收集完之后，用自己的话写一段客户现状描述。不是把信息罗列出来，而是写出：这个部门现在在做什么事、大概怎么做、团队构成、能看到的明显痛点或缺口是什么。</p>
+    <p class="body-text">这一步的目的有两个：一是加深自己对客户的理解，写的过程会发现哪些地方其实还没想清楚；二是逼自己明确出一个大概方向，带着方向进入下一阶段。</p>
+  </div>
+
+  <div class="warn">
+    <strong>信息收集不全时怎么办：</strong>信息能不能收集完整本来就是存疑的，这是常态。处理原则是区分两类：必须有才能推进的，有更好没有也可以的。前者要想办法补，或者在会议上直接问；后者可以先用行业经验推断，会议上再校准。<br><br>哪些算「必须有」取决于你这次方案要解决的核心问题——带着方向去判断，不要带着清单去判断。不要因为信息不全就卡在这个阶段，带着「已知 vs 待验证」往下走。
+  </div>
+</div>
+
+<!-- 03 业务理解 -->
+<div class="section fade" id="s3">
+  <div class="sec-hd">
+    <div class="sec-hd-top">
+      <span class="sec-num">阶段三</span>
+      <h2 class="sec-title">建立对这个业务的真实理解</h2>
+    </div>
+    <p class="sec-desc">信息收集完不等于理解了这个业务。把零散的信息和行业知识融合起来，真正搞清楚这个部门为什么这么做、哪里会卡住、自动化能帮到哪里。</p>
+  </div>
+
+  <div class="sub-hd">用 AI 对话补行业认知</div>
+  <p class="body-text" style="margin-bottom:16px">客户所在的行业你不一定熟，用 AI 对话快速建立认知框架。把收集到的客户信息作为背景输入，重点问以下几类问题：</p>
+
+  <div class="q-list">
+    <div class="q-item">
+      <div class="q-tag">行业认知类</div>
+      <div class="q-content">
+        <div class="q-q">「这个行业 / 品类的公司，这个部门通常是怎么运作的？」</div>
+        <div class="q-a">目的是建立基准认知。知道「正常情况」是什么样，才能判断客户的「异常」在哪里。</div>
+      </div>
+    </div>
+    <div class="q-item">
+      <div class="q-tag">痛点验证类</div>
+      <div class="q-content">
+        <div class="q-q">「像他们这样的团队，最常遇到的效率问题是什么？」</div>
+        <div class="q-a">目的是从行业规律推出可能的痛点，然后和收集到的客户信息对比——有信号的重点关注，没有信号的不要硬套。</div>
+      </div>
+    </div>
+    <div class="q-item">
+      <div class="q-tag">自动化机会</div>
+      <div class="q-content">
+        <div class="q-q">「这个流程里，哪些环节最容易出现重复的人工操作？」</div>
+        <div class="q-a">不是问「RPA 能做什么」，而是问「人在哪里在重复干活」，再匹配工具能力。</div>
+      </div>
+    </div>
+    <div class="q-item">
+      <div class="q-tag">假设校准类</div>
+      <div class="q-content">
+        <div class="q-q">「我认为他们的问题是 X，这个判断有什么可能是错的？」</div>
+        <div class="q-a">在走进会议室之前，把最有把握的判断拿出来让 AI 质疑一遍，找出需要在会议上验证的地方。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn">
+    <strong>⚠️ 注意：</strong>AI 对话能帮你快速建立认知框架，但它给出的行业判断需要结合你收集到的客户信息来验证，不能直接照单全收。方向没想清楚之前，AI 输出的方案大概率是通用模板。
+  </div>
+
+  <div class="sub-hd" style="margin-top:28px">阶段产出：已知 vs 待验证清单</div>
+
+  <div class="known-grid">
+    <div class="known-card a">
+      <div class="known-title">✓ 已知（有信息支撑）</div>
+      <div class="known-body">从客户资料或公开信息里直接读到的，可以在方案里作为判断使用，在会议上可以直接说。</div>
+    </div>
+    <div class="known-card b">
+      <div class="known-title">？ 待验证（行业经验推断）</div>
+      <div class="known-body">从行业规律推出来的，在客户身上没有直接证据，要在会议上用问题来确认，不能直接当结论说出去。</div>
+    </div>
+  </div>
+
+  <div class="quote">待验证的部分，用「我们了解到行业里通常……你们这边是类似的情况吗？」这样的方式自然地问出来，而不是直接断言。</div>
+</div>
+
+<!-- 04 方案 -->
+<div class="section fade" id="s4">
+  <div class="sec-hd">
+    <div class="sec-hd-top">
+      <span class="sec-num">阶段四</span>
+      <h2 class="sec-title">做出判断，形成方案</h2>
+    </div>
+  </div>
+
+  <div class="card-dark" style="margin-bottom:24px">
+    <div class="sub-hd" style="color:var(--olive-light);margin-bottom:12px">方案的定位</div>
+    <p style="font-size:13.5px;color:rgba(255,255,255,0.75);line-height:1.8;margin-bottom:12px">方案不追求正确，而是做出一个可以拿去与客户对碰的判断。</p>
+    <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.75">尤其在客户配合度低的情况下，与其等客户主动说需求，不如先做出判断拿去碰。有东西可以纠正，比从零开始聊效率高很多。同时，客户对方案的纠正和补充，本身就是信息收集的延续，也是补充自己行业认知空白的机会。</p>
+  </div>
+
+  <div class="sub-hd">方案生成方式</div>
+  <div class="card" style="margin-bottom:20px">
+    <p class="body-text">方案不是凭空想出来的，原材料来自前两个阶段：行业公开信息、竞品数据、招聘信息拼出来的行业认知，加上 AI 辅助生成框架。<strong>我们提供的是自动化视角，不是对客户业务的完整判断。</strong></p>
+    <p class="body-text">生成方式：把收集到的信息和业务理解作为背景喂给 AI，让 AI 生成初稿，再人工校准。方案的预期定位不是标准答案，而是一个足够具体的假设——让客户能够直接说「对」或者「不对，其实是这样」。</p>
+    <p class="body-text" style="margin-bottom:14px"><strong>校准时检查三件事：</strong></p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:12px;font-size:13px;color:var(--charcoal-mid);line-height:1.65">
+        <span style="font-weight:700;color:var(--olive-deep);flex-shrink:0;min-width:120px">问题判断清不清楚</span>
+        <span>AI 对这个部门最大问题的判断能不能用一句话说清楚。说不清楚说明背景信息给得不够，回到上一阶段补充后再生成。</span>
+      </div>
+      <div style="display:flex;gap:12px;font-size:13px;color:var(--charcoal-mid);line-height:1.65">
+        <span style="font-weight:700;color:var(--olive-deep);flex-shrink:0;min-width:120px">优先级有没有做</span>
+        <span>检查 AI 有没有做优先级判断，还是把所有场景平铺列出来。如果是后者，需要人工选出最有价值的那一个，不要把选择权全部抛给客户。</span>
+      </div>
+      <div style="display:flex;gap:12px;font-size:13px;color:var(--charcoal-mid);line-height:1.65">
+        <span style="font-weight:700;color:var(--olive-deep);flex-shrink:0;min-width:120px">推断有没有标注</span>
+        <span>检查 AI 生成的内容里有没有把推断当判断直接说出去。有信息支撑的可以保留；靠行业通用经验推出来的，标注为待会议验证。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-hd">方案结构</div>
+
+  <div class="scheme-list">
+    <div class="scheme-item">
+      <div class="scheme-hd">
+        <span class="scheme-badge opt">有就优先放</span>
+        <span class="scheme-title">数据支撑</span>
+      </div>
+      <div class="scheme-body">
+        有行业数据或竞品对比数据就放在最前面。竞品数据尤其有说服力——用对方能对上号的数字建立信任，比先说判断更容易让客户愿意往下听。没有数据不要硬凑，直接从现状判断开始。
+      </div>
+    </div>
+    <div class="scheme-item">
+      <div class="scheme-hd">
+        <span class="scheme-badge must">必须有</span>
+        <span class="scheme-title">现状判断</span>
+      </div>
+      <div class="scheme-body">
+        先摆客观数据或现象，再给出你的判断，判断后面留一个确认的开口——不是单独抛结论，而是「我看到 X，我的理解是 Y，你们实际情况是这样吗？」这样既展示了你做了功课，也给客户纠正的空间。
+        <div class="example" style="margin-top:12px;margin-bottom:0">
+          <div class="example-label">案例举例（Doogee）</div>
+          <p>「你们 Instagram 发了 3000 多条内容，粉丝只有 6.8 万——我的判断是问题不在发布频率，而是内容本身没有让人留下来的理由。你们内部怎么看这个数据？」</p>
+        </div>
+      </div>
+    </div>
+    <div class="scheme-item">
+      <div class="scheme-hd">
+        <span class="scheme-badge must">必须有</span>
+        <span class="scheme-title">核心场景</span>
+      </div>
+      <div class="scheme-body">
+        基于收集到的工作流程信息，梳理 2-3 个最有价值的自动化场景。每个场景说清楚三件事：现在怎么做（人工动作和频率）、可以怎么改（自动化逻辑）、对这个岗位的实际影响是什么。场景选择标准：对这个部门当前处境价值最高、客户最容易对上号的。
+        <div class="example" style="margin-top:12px;margin-bottom:0">
+          <div class="example-label">案例举例（Doogee）</div>
+          <p>Instagram 发布超过 3000 条内容，粉丝仅 6.8 万，发布量和账号体量明显不匹配；同时覆盖欧洲、中东、美洲多个市场，但公开内容视觉风格高度统一，看不出市场差异化。基于这两个观察，方案聚焦两个场景：一是用 RPA 采集各平台内容互动数据，统一写入飞书看板；二是基于各市场平台数据差异，识别哪些市场的内容表现明显偏低，为差异化运营提供依据。</p>
+        </div>
+      </div>
+    </div>
+    <div class="scheme-item">
+      <div class="scheme-hd">
+        <span class="scheme-badge must">必须有</span>
+        <span class="scheme-title">推进节奏</span>
+      </div>
+      <div class="scheme-body">
+        用里程碑，不用固定周数。「需求确认后启动 → 第一个成果产出后进入下一阶段」，节奏由双方共同掌控。
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-hd" style="margin-top:24px">写完之后做一次自检</div>
+  <div class="card" style="margin-bottom:20px">
+    <p class="body-text">把方案里的每一条拿出来问自己：这句话是在描述工具能做什么，还是在描述客户的处境会因此改变什么？如果方案里大部分句子还停留在功能视角，需要重写。</p>
+    <div class="compare">
+      <div class="compare-item bad">
+        <div class="compare-item-label">功能视角</div>
+        RPA 支持自动抓取竞品数据
+      </div>
+      <div class="compare-item good">
+        <div class="compare-item-label">客户视角</div>
+        竞品出了新内容，你们当天就能知道，而不是等人工刷到
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-hd">呈现方式决策</div>
+
+  <div class="present-grid">
+    <div class="present-card">
+      <div class="present-who">决策层</div>
+      <div class="present-body">重判断轻细节。他们要看的是「这件事值不值得做、做了会有什么结果」。</div>
+    </div>
+    <div class="present-card">
+      <div class="present-who">执行层</div>
+      <div class="present-body">重细节轻战略。他们要看的是「这个东西跑起来会是什么样、会改变我哪些工作」，最好有流程图。</div>
+    </div>
+    <div class="present-card">
+      <div class="present-who">两者都有</div>
+      <div class="present-body">先给决策层看的结论，再给执行层看的细节，开会时根据在场的人调整讲解重点。</div>
+    </div>
+  </div>
+
+  <div class="quote">
+    <strong>方案的语气：</strong>用客观数据说话，判断留有余地。有数字支撑的部分直接说，推断的部分后面跟一个确认的问题，把纠正的空间还给客户。
+  </div>
+</div>
+
+<!-- 05 会议 -->
+<div class="section fade" id="s5">
+  <div class="sec-hd">
+    <div class="sec-hd-top">
+      <span class="sec-num">阶段五</span>
+      <h2 class="sec-title">用方案撬动客户</h2>
+    </div>
+    <p class="sec-desc">会议的目的不是展示方案，而是用方案撬动客户说出更具体的信息，同时收口下一步的共识。</p>
+  </div>
+
+  <div class="step-list">
+    <div class="step">
+      <div class="step-hd">
+        <span class="step-n">开场</span>
+        <span class="step-title">让客户知道这次不一样</span>
+        <span class="step-goal">目标：对方感受到你做了功课，愿意认真说</span>
+      </div>
+      <div class="step-body">
+        <p>第一句话不是问题，是你做了功课的证明。走进会议室先说「你们有什么需求」是最差的开场，尤其对配合度本来就不高的客户，这句话会让对话立刻回到表面。</p>
+        <p><strong>框架：</strong>「我看了……（你研究过的内容），注意到……（你发现的现象或问题）。今天想先确认一下我的理解对不对，然后聊聊……（你希望重点讨论的方向）。」</p>
+        <div class="example" style="margin-top:4px">
+          <div class="example-label">案例举例（Doogee / 新接手场景）</div>
+          <p>「我接手之后把之前的沟通记录和你们的业务都看了一遍。今天不问你们想做什么——我们直接聊你们现在的工作里，哪些地方最费人、最容易出问题，我来判断自动化能帮到哪里。今天结束，我整理一份方案，下次对一次就行。」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-hd">
+        <span class="step-n">第一步</span>
+        <span class="step-title">让决策层定优先级</span>
+        <span class="step-goal">目标：得到「先做哪个」的明确答案</span>
+      </div>
+      <div class="step-body">
+        <p>决策层不需要说出具体的自动化场景，他们要做的是在你提出的方向里确认优先级。<strong>核心问法：</strong>「我们准备了几个方向，你觉得如果先解决哪个，对你团队的价值最大？」</p>
+        <p>不要问「你们有什么痛点」——这个问题对决策层太宽泛，他们会说很多但没有一个能直接推进。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-hd">
+        <span class="step-n">第二步</span>
+        <span class="step-title">用方案碰执行层，挖具体场景</span>
+        <span class="step-goal">目标：验证判断，拿到人工动作和时间成本</span>
+      </div>
+      <div class="step-body">
+        <p>把方案拿出来，让执行层直接对——哪里说对了，哪里说错了，哪里还有你没想到的情况。配合度低的客户在这个环节往往比直接问「你们有什么需求」更容易开口，因为纠正别人比从零表达容易。</p>
+        <p><strong>同时主动问：</strong></p>
+        <div class="step-qs">
+          <div class="step-q"><div class="step-q-dot"></div><span>找重复动作：「你们一周里，哪件事最重复、最机械？」</span></div>
+          <div class="step-q"><div class="step-q-dot"></div><span>找人工判断：「有没有什么分析是你们自己盯着数据手动做的？」</span></div>
+          <div class="step-q"><div class="step-q-dot"></div><span>量化时间成本：「这件事谁在做、多久一次、每次多长时间？」</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-hd">
+        <span class="step-n">第三步</span>
+        <span class="step-title">收口，当场汇总</span>
+        <span class="step-goal">目标：明确下一步的人、事、时间</span>
+      </div>
+      <div class="step-body">
+        <p><strong>框架：</strong>「今天我听下来，你们有 N 类需求：第一是……，第二是……。我会在 X 天内整理方案发给你们。这几块里，你觉得哪个先跑起来对你们价值最大？」</p>
+        <p>最后这个问题让对方再次确认优先级，他们感受到主导权在自己手上，后续推进阻力会小。这个答案也是下次推进的锚点。</p>
+        <div class="warn-red" style="margin-top:12px;margin-bottom:0">
+          <strong>不要模糊收场。</strong>「我们后续再沟通」是需求永远落不了地的根本原因。收口必须约定：方案由谁整理、发给谁、什么时间、对方谁来确认。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--olive);border-radius:0 10px 10px 0;margin-top:4px">
+    <div class="sub-hd" style="margin-bottom:10px">会后产出</div>
+    <p class="body-text">根据会议中收集到的信息完整度决定后续输出：</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+      <div style="background:var(--olive-pale);border:1px solid var(--olive-light);border-radius:8px;padding:14px 16px">
+        <div style="font-size:11px;font-weight:700;color:var(--olive-deep);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">信息足够</div>
+        <div style="font-size:12.5px;color:var(--charcoal-mid);line-height:1.65">整理成岗位自动化地图——梳理各岗位可自动化的动作、当前做法和改造方向，作为下一次会议的输入。</div>
+      </div>
+      <div style="background:var(--charcoal-bg);border:1px solid var(--charcoal-border);border-radius:8px;padding:14px 16px">
+        <div style="font-size:11px;font-weight:700;color:var(--charcoal-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">信息不够</div>
+        <div style="font-size:12.5px;color:var(--charcoal-mid);line-height:1.65">补充几个流程细节问题，下次继续深挖，不要强行产出地图。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 06 常见失误 -->
+<div class="section fade" id="s6">
+  <div class="sec-hd">
+    <div class="sec-hd-top">
+      <span class="sec-num">附录</span>
+      <h2 class="sec-title">常见失误</h2>
+    </div>
+  </div>
+
+  <div class="fail-list">
+    <div class="fail-item">
+      <div class="fail-hd">
+        <div class="fail-n">1</div>
+        <div class="fail-title">把推断当判断说出去</div>
+      </div>
+      <div class="fail-body">
+        <p>「你们肯定在用手工表格汇总数据」如果没有直接证据，不要说。改成「我们了解到同类公司通常是用手工表格汇总，你们这边是类似的情况吗？」推断要用问句验证，不要用陈述句断言。</p>
+      </div>
+    </div>
+
+    <div class="fail-item">
+      <div class="fail-hd">
+        <div class="fail-n">2</div>
+        <div class="fail-title">在挖需求阶段急着给方案</div>
+      </div>
+      <div class="fail-body">
+        <p>执行层说「我们每天要花两小时手动汇总数据」，下一句不应该是「我们的 RPA 可以自动做这件事」。这个阶段的目标是收集完整，不是急着给答案。</p>
+        <p>可以用反问继续深挖：「这两小时主要花在哪个环节？」「汇总完之后这个数据谁在用、怎么用？」——既展示你在认真听，又能拿到更多信息，方案会后整理时也更准确。</p>
+      </div>
+    </div>
+
+    <div class="fail-item">
+      <div class="fail-hd">
+        <div class="fail-n">3</div>
+        <div class="fail-title">用固定周数承诺交付节奏</div>
+      </div>
+      <div class="fail-body">
+        <p>客户内部的协调速度你控制不了，写「第 1-2 周完成」只会让自己被动。改用里程碑：「需求确认后启动第一阶段，第一份产出交付后进入第二阶段。」</p>
+      </div>
+    </div>
+
+    <div class="fail-item">
+      <div class="fail-hd">
+        <div class="fail-n">4</div>
+        <div class="fail-title">对决策层和执行层说同样的话</div>
+      </div>
+      <div class="fail-body">
+        <p>决策层要听「这件事值不值得做、做了有什么结果」；执行层要听「具体怎么跑、会改变他们哪些工作」。同一个会议里两个层级都有，开口前先判断在跟谁说话。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-band">
+  <h3>不要等客户配合<br>先把自己能做的做到位</h3>
+  <p>影刀 RPA 客户成功团队 · 2026</p>
+</div>
+
+<div style="height:56px"></div>
+</div>
+</div>
+
+<script>
+const navAs = document.querySelectorAll('.nav-a');
+const sections = document.querySelectorAll('.section');
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.2 });
+
+sections.forEach(s => obs.observe(s));
+
+const fadeObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.06 });
+
+document.querySelectorAll('.fade').forEach(el => fadeObs.observe(el));
+
+navAs.forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+</script>
+</body>
+</html>
